@@ -1,0 +1,60 @@
+{
+  "name": "opencode-ntfy-notifications",
+  "version": "1.0.0",
+  "description": "OpenCode plugin for sending real-time notifications via ntfy.sh when permissions are requested, questions are asked, or tasks complete",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && bun run build:types",
+    "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run typecheck && bun run build",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "notifications",
+    "ntfy",
+    "ntfy.sh",
+    "alerts",
+    "push-notifications",
+    "bun"
+  ],
+  "author": "Israel Saba <israelsaba@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/israelsaba/opencode-ntfy-notifications.git"
+  },
+  "bugs": {
+    "url": "https://github.com/israelsaba/opencode-ntfy-notifications/issues"
+  },
+  "homepage": "https://github.com/israelsaba/opencode-ntfy-notifications#readme",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.1.0",
+    "@opencode-ai/sdk": "^1.1.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.1.23",
+    "@opencode-ai/sdk": "^1.1.23",
+    "@types/bun": "^1.1.13",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
